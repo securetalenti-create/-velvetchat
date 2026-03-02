@@ -18,7 +18,7 @@ export default async function BannedPage() {
   const supabase = await createClient();
 
   // Get active ban details
-  const { data: ban } = await supabase
+  const { data: banData } = await supabase
     .from('bans')
     .select('*')
     .eq('user_id', profile.id)
@@ -38,12 +38,12 @@ export default async function BannedPage() {
           <p className="text-text-muted">
             Your account has been suspended and you cannot access VelvetChat services at this time.
           </p>
-          {ban ? (
+          {banData && (
             <div className="bg-background-lighter rounded-lg p-6 text-left">
               <h3 className="font-semibold mb-2">Reason:</h3>
-              <p className="text-text-muted">{ban.reason}</p>
+              <p className="text-text-muted">{banData.reason}</p>
             </div>
-          ) : null}
+          )}
           <p className="text-sm text-text-dark">
             If you believe this is a mistake, please contact our support team.
           </p>
