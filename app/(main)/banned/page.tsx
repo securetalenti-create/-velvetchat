@@ -25,7 +25,7 @@ export default async function BannedPage() {
     .eq('status', 'active')
     .order('created_at', { ascending: false })
     .limit(1)
-    .single();
+    .maybeSingle();
 
   return (
     <div className="min-h-screen flex items-center justify-center py-12">
@@ -38,12 +38,12 @@ export default async function BannedPage() {
           <p className="text-text-muted">
             Your account has been suspended and you cannot access VelvetChat services at this time.
           </p>
-          {ban && (
+          {ban ? (
             <div className="bg-background-lighter rounded-lg p-6 text-left">
               <h3 className="font-semibold mb-2">Reason:</h3>
               <p className="text-text-muted">{ban.reason}</p>
             </div>
-          )}
+          ) : null}
           <p className="text-sm text-text-dark">
             If you believe this is a mistake, please contact our support team.
           </p>
